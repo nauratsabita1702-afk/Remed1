@@ -55,6 +55,12 @@ fungsi InStr() digunakan untuk mengetahui posisi pertama suatu teks di dalam tek
 
 sintaksis yang digunakan yaitu InStr(*start, string1, string2, compare*)
 
-### 7. 
+### 7. InstrRev
+fungsi InstrRev() digunakan untuk mengetahui posisi pertama suatu teks di dalam teks lain dengan pencarian yang dimulai dari bagian akhir teks.
+
+sintaksis yang digunakan yaitu InstrRev(*string1, string2, start, compare*)
+
+### 8. LCase
+Fungsi LCase() untuk mengubah 
 
 
