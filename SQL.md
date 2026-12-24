@@ -61,6 +61,20 @@ fungsi InstrRev() digunakan untuk mengetahui posisi pertama suatu teks di dalam 
 sintaksis yang digunakan yaitu InstrRev(*string1, string2, start, compare*)
 
 ### 8. LCase
-Fungsi LCase() untuk mengubah 
+Fungsi LCase() untuk mengubah teks dari huruf besar menjadi huruf kecil. di fungsi ini, sebuah teks dimasukkan sebagai parameter, kemudian fungsi akan menghasilkan teks tersebu dalam bentuk huruf kecil. paramter yang digunakan yaitu *text* yang sifat nya wajib, yaitu berisi teks yang mau diubah.
 
+sintaksis yang digunakan yaitu LCase(*text
+
+### 9. Left
+fungsi Left() digunakan untuk mengambil sejumlah karakter dari sebuah teks, dimulai dari sebelah kiri. pada fungsi ini, memasukkan teks dan sebuah angka, lalu fungsi akan menghasilkan bagian teks dari sebelah kiri sebanyak angka yang dimasukkan. parameter yang digunakan yaitu *string* *number_of_chars*. *string*  sifat nya wajib diisi, ini merupakan teks yang mau diambil sebagian, *number_of_chars* sifat nya wajib diisi, ini merupakan jumlah karakter yang mau diambil. kalau jumlah karakter yang dimasukkan melebihi maka teks tersebut akan tampil semua.
+
+sintaksis yang digunakan yaitu Left(*string, number_of_chars*)
+
+### 10. Len
+fungsi Len() digunakan untuk menampilkan panjang dari suatu teks. semua karakter akan dihitung. parameter yang digunakan yaitu *string/varname*. *string/varname* bersifat wajib, karena akan berisi teks atau nama variabel yang akan dihitung jumlah panjangnya. 
+
+sintaksis yang digunakan yaitu Len(*string/varname*)
+
+### 11. LTrim
+fungsi LTrim() digunakan untuk membuang spasi yang berada di awal teks
 
