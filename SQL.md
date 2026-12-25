@@ -76,5 +76,20 @@ fungsi Len() digunakan untuk menampilkan panjang dari suatu teks. semua karakter
 sintaksis yang digunakan yaitu Len(*string/varname*)
 
 ### 11. LTrim
-fungsi LTrim() digunakan untuk membuang spasi yang berada di awal teks
+fungsi LTrim() untuk membuang spasi yang berada di awal teks. fungsi LTrim ini berguna ketika ada data yang tidak sengaja diawali spasi. parameter yang digunakan yaitu *string*. *string* ini sifat nya wajib untuk diiisi karena akan berisi teks yang akan dihilangkan spasi di bagian depannya.
+
+sintaksis yang digunakan yaitu LTrim(*string*)
+
+### 12. Mid
+fungsi Mid() untuk mengambil beberapa karakter dari sebuah teks, karakter tersebut bisa diambil dari posisi mana saja. parameter yang digunakan yaitu *string*, *start*, *length*. *string* ini wajib, karena berisi teks yang akan diambil sebagian. *start* ini wajib, yaitu mulai mengambil. *length* ini tidak wajib,  karena merupakan jumlah karakter yang akan diambil kalo diabaikan,fungsi ini akan mengambil semua karakter mulai dari posisi awal.
+
+sintaksis yang digunakan yaitu Mid(*string, start, length*)
+
+### 13. Replace
+fungsi Replace() ini untuk mengganti bagian dari sebuah teks dengan teks lain, sebanyak jumlah yang ditentukan. fungsi ini digunakan ketika ingin mengubah isi data pada kolom teks. parameter yang digunakan yaitu *string1*, *find*, *replacement*, *start*, *count*, *compare*. *string1* ini wajib, karena merupakan teks asli. *find* wajib, karena merupakan bagian teks yang mau dicari. *replacemenet* ini wajib, karena merupakan teks pengganti yang akan menggantikan bagian yang dicari di dalam teks asli. *start* ini tidak wajib, karena merupakan posisi awal untuk memulai pencarian kalau tidak diisi pencarian akan dimulai dari karakter pertama. *count* tidak wajib, karena untuk menentukan berapa kali teks nya akan diganti kalau tidak diisi, semua teks yang dicari akan diganti teks baru. *compare* tidak wajib, karena merupakan jenis perbandingan pada teks.
+
+sintaksis yang digunakan yaitu Replace(*string1, find, replacement, start, count, compare*)
+
+### 14. Right
+fungsi Right() ini digunakan untuk mengambil sejumlah karakter dari sebuah teks, karakter yang diambil bisa dimulai dari kanan. parameter yang digunakan yaitu *string*, *number_of_chars*. *string* wajib, karena berupa teks yang bagiannya mau diambil. *number_of_chars* wajib, karena merupakan banyak nya karakter yang mau diambil jika melebihi 
 
