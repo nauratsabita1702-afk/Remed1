@@ -91,5 +91,20 @@ fungsi Replace() ini untuk mengganti bagian dari sebuah teks dengan teks lain, s
 sintaksis yang digunakan yaitu Replace(*string1, find, replacement, start, count, compare*)
 
 ### 14. Right
-fungsi Right() ini digunakan untuk mengambil sejumlah karakter dari sebuah teks, karakter yang diambil bisa dimulai dari kanan. parameter yang digunakan yaitu *string*, *number_of_chars*. *string* wajib, karena berupa teks yang bagiannya mau diambil. *number_of_chars* wajib, karena merupakan banyak nya karakter yang mau diambil jika melebihi 
+fungsi Right() ini digunakan untuk mengambil sejumlah karakter dari sebuah teks, karakter yang diambil bisa dimulai dari kanan. parameter yang digunakan yaitu *string*, *number_of_chars*. *string* wajib, karena berupa teks yang bagiannya mau diambil. *number_of_chars* wajib, karena merupakan banyak nya karakter yang mau diambil jika angka nya lebih besaar dari jumlah karakter di teks, seluruh isi teks akan ditampilkan.
+
+sintaksis yang digunakan yaitu Right(*string, number_of_chars*)
+
+### 15. RTrim
+fungsi RTrim() digunakan untuk menghapus spasi dibagian akhir sebuah teks, spasi tersebut berada di sisi kanan. parameter yang digunakan yaitu *string*, *string* ini wajib, karena berisi teks yang akan dihapus spasi dibagian akhirnya.
+
+sintaksis yang digunakan yaitu RTrim(*string*)
+
+### 16. Space
+fungsi space() digunakan untuk menghasilkan teks yang berisi karakter spasi sebanyak angka yang ditentukan. parameter yang digunakan yaitu *number*, *number* wajib, karena merupakan jumlah spasi yang ingin dihasilkan.
+
+sintaksis yang digunakan yaitu Space(*number*)
+
+### 17. Split
+
 
