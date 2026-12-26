@@ -16,6 +16,7 @@ public class Main extends Thread {
   } 
 }
 ```
+
 jadi pada kode tersebut, menunjukkan cara membuat thread dengan menggunakan `extends thread`. nah jadi pada class `main` ini dibuat dengan mengambil class `thread` agar bisa menjalankan tugas menggunakan thread.
 
 pada bagian `public void run()` merupakan method yang isi nya merupakan perintah untuk dijalankan oleh thread. lalu didalamnya terdapat `System.out.println` yang digunakan untuk menampilkan tulisan `This code is running in a thread` yang fungsi nya sebagai output ketika thread dijalankan.
@@ -31,6 +32,7 @@ public class Main implements Runnable {
   }
 }
 ```
+
 jadi pada kode ini, class `main` menggunakan `implements Runnable` untuk menerapakn interface `Runnable`. dengan penggunaan interface, class dapat menentukan tugas yang nantinya dijalankan oleh thread. lalu `System.out.println` berfungsi untuk menampilkan tulisan `"This code is running in a thread"` sebagai output.
 
 ## Menjalankan thread
@@ -48,6 +50,7 @@ jadi pada kode ini, class `main` menggunakan `implements Runnable` untuk menerap
   }
 }
 ```
+
 di kode ini, `Main thread = new Main()` digunakan untuk membuat istance baru dari class `main`. lalu pada `thread.start()` akan mulai menjalankan, sehinnga perintah di dalam `run()` ikut dikerjakan. lalu, program akan tetap menjalankan perintah untuk menampilkan tulisan `"This code is outside of the thread"`
 
 - ketika class menggunakan interface `Runnable`, objek dari
