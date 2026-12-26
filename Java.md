@@ -38,8 +38,8 @@ jadi pada kode ini, class `main` menggunakan `implements Runnable` untuk menerap
 ## Menjalankan thread
 - kalau class dibuat dengan mewarisi class `Thread` dapat dijalankkan dengan membuat _Istance_ dari class tersebut. nah, method `start()`dipanggil untuk memulai thread.
 
-  ```
-  public class Main extends Thread {
+```
+public class Main extends Thread {
   public static void main(String[] args) {
     Main thread = new Main();
     thread.start();
@@ -53,5 +53,146 @@ jadi pada kode ini, class `main` menggunakan `implements Runnable` untuk menerap
 
 di kode ini, `Main thread = new Main()` digunakan untuk membuat istance baru dari class `main`. lalu pada `thread.start()` akan mulai menjalankan, sehinnga perintah di dalam `run()` ikut dikerjakan. lalu, program akan tetap menjalankan perintah untuk menampilkan tulisan `"This code is outside of the thread"`
 
-- ketika class menggunakan interface `Runnable`, objek dari
+- ketika class menggunakan interface `Runnable`, objek dari class tersebut perlu dimasukkan terlebih dahulu ke dalam konstruktor `thread`. lalu, digunakan lah method `start()` untuk mulai menjalankan tugas yang sudah ditentukkan.
 
+```
+public class Main implements Runnable {
+  public static void main(String[] args) {
+    Main obj = new Main();
+    Thread thread = new Thread(obj);
+    thread.start();
+    System.out.println("This code is outside of the thread");
+  }
+  public void run() {
+    System.out.println("This code is running in a thread");
+  }
+}
+```
+
+
+pada kode tersebut dibagian `Main obj = new Main()` membuat objek baru bernama `obj` dari class `main`. nah, abis itu objek tersebut ditempatkan dalam `thread` dengan menggunakan `new Thread(obj)`. kemudian, `thread.start()` digunakan untuk memulai thread agar tugas didalam nya dapat dijalankan. lalu, baru lah digunakan perintah `System.out.println` untuk menampilkan tulisan `This code is outside of the thread`.
+
+## Masalah Konkurensi
+thread berjalan bersamaan dengan bagian program yang lain, jadi tidak dapat dipastikan kode mana yang dapat dikerjakan terlebih dahulu. kalau thread dan program utama sama-sama membaca dan mengubah variabel yang sama, nilai nya jadi susah di tebak. nah, inilah yang disebut masalah konkurensi
+
+- Contoh nilai variabel **amount** tidak dapat dipastikan
+  
+```
+public class Main extends Thread {
+  public static int amount = 0;
+
+  public static void main(String[] args) {
+    Main thread = new Main();
+    thread.start();
+    System.out.println(amount);
+    amount++;
+    System.out.println(amount);
+  } } }
+
+  public void run() {
+    amount++;
+```
+
+pada kkode tersebut, perintah `run()` dan `main` sama-sama menambah `amount`. hasil angka yang ditampilkan tergantung siapa yang lebih dulu dijalankan, bisa saja thread sudah menambah  nilai nya atau belum saat program utama mencetaknya.
+
+untuk menghindari masalah tersebut, batasi jumlah atribut yang digunakan bersama oleh beberapa thread. Jika penggunaan bersama tidak dapat dihindari, periksa status thread memakai `isAlive()`, lalu gunakan atribut yang dapat diubah setelah thread tersebut berhenti.
+
+- Contoh igunakan isAlive()untuk mencegah masalah konkurensi
+
+```
+public class Main extends Thread {
+  public static int amount = 0;
+
+  public static void main(String[] args) {
+    Main thread = new Main();
+    thread.start();
+    // Wait for the thread to finish
+    while(thread.isAlive()) {
+      System.out.println("Waiting...");
+    } } } }
+    // Update amount and print its value
+    System.out.println("Main: " + amount);
+    amount++;
+    System.out.println("Main: " + amount);
+  
+  public void run() {
+    amount++;
+  ```
+
+pada kode tersebut, program akan terus mencetak "Waiting... " selama thread belum berhenti. Setelah thread selesai, nilai `amount` menjadi 1, kemudian program utama menampilkan nilai itu dan menaikkannya menjadi 2. lalu, hasil akhirnya sudah pasti.
+
+## contoh
+
+### contoh 1
+
+```
+public class Belajar extends Thread {
+  public void run() {
+    System.out.println("Belajar Java dimulai");
+  }
+}
+```
+
+### contoh 2
+
+```
+public class Membaca implements Runnable {
+  public void run() {
+    System.out.println("Buka buku halaman pertama");
+  }
+}
+```
+
+### contoh 3
+
+```
+public class Menulis extends Thread {
+  public static void main(String[] args) {
+    Menulis tugas = new Menulis();
+    tugas.start();
+    System.out.println("Siapkan kertas");
+  }
+  public void run() {
+    System.out.println("Tulis judul tugas");
+  }
+}
+```
+
+### contoh 4
+
+```
+public class Menggambar implements Runnable {
+  public static void main(String[] args) {
+    Menggambar gambar = new Menggambar();
+    Thread thread = new Thread(gambar);
+    thread.start();
+    System.out.println("Ambil pensil warna");
+  }
+  public void run() {
+    System.out.println("Gambar pemandangan");
+  }
+}
+```
+
+### contoh 5
+
+```
+public class Stok extends Thread {
+  public static int barang = 0;
+
+  public static void main(String[] args) {
+    Stok gudang = new Stok();
+    gudang.start();
+    // Tunggu sampai thread selesai
+    while (gudang.isAlive()) {
+      System.out.println("Tunggu...");
+    }
+    System.out.println("Stok awal: " + barang);
+    barang++;
+    System.out.println("Stok akhir: " + barang);
+  }
+  public void run() {
+    barang++;
+  }
+}
+```
