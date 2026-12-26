@@ -29,5 +29,20 @@ Kode ini menggunakan `require` untuk memuat modul `net`, modul bawaan Node. js y
 
 ## Metode socket
 1. **socket.connect(options[, connectListener])** menyambungkan socket ke alamat dan port tujuan. pengaturannya ditulis dalam `options` dan mencakup `port`, `host`, `localAddress`, `localPort`, dan lainnya.
-2. **socket.connect(path[, connectListener])** menyambungkan socket
+2. **socket.connect(path[, connectListener])** menyambungkan socket lewat jalur IPC
+3. **socket.connect(port[, host][, connectListener])** menghubungkan socket dengan langsung menuliskan port dan host tujuan.
+4. **socket.destroy([error])** menghancurkan socket. jika `error` diisi, error tersebut akan muncu di event `'error'`
+5. **socket.end([data][, encoding][, callback])** Mengirim data dan menutup socket, yang menandakan tidak ada lagi data yang akan dikirim.
+6. **socket.pause()** menghentikan pembacaan data dan data yang masuk di tampung dulu di buffer.
+7. **socket.resume()** melanjutkan lagi pembacaan data setelah di `pause()`.
+8. **socket.setEncoding([encoding])** Mengatur socket untuk mengodekan data menggunakan encoding yang ditentukan, jika tidak diatur data akan berbentuk buffer.
+9. **socket.setKeepAlive([enable][, initialDelay])** Mengaktifkan atau mematikan `keep-alive` dengan `initialDelay` dalam satuan milidetik.
+10. **socket.setNoDelay([noDelay])** mengatur algoritma nagle, jika `true`, data langsung dikirim tanpa dikumpulkan dulu.
+11. **socket.setTimeout(timeout[, callback])** memberikan batas waktu. jika tidak ada aktivitas selama itu, event `time out` akan muncul.
+12. **socket.write(data[, encoding][, callback])** mengirim data. Nilainya `true` apabila data segera dikirim, sedangkan `false` jika data masih disimpan sementara dalam buffer.
 
+## Peristiwa socket
+1. **'close'** Terjadi ketika socket telah ditutup sepenuhnya, Argumen `hadError` menunjukkan apakah penutupannya disebabkan error.
+2. **'connect'** muncul saat koneksi soket berhasil dibuat.
+3. **'data'** muncul saat ada data yang diterima. data nya bisa berupa `buffer` atau `string`.
+4. 
