@@ -1,3 +1,13 @@
+---
+date: 2026-12-26T22:54:00+07:00
+title: Dart user input
+group: 3C
+sorts: 1
+terms: programing
+owner: Naura Tsabita
+description: Penjelasan mengenai Dart user input
+---
+
 # Dart User Input
 
 ## General
