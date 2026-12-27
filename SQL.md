@@ -1,3 +1,13 @@
+---
+date: 2026-12-26T22:54:00+07:00
+title: "MS Access string and numerik functions"
+group: 3C
+sorts: 1
+terms: "programing"
+owner: Aulia Destyanazta Khairunnisa
+description: dokumetasi Penjelasan fungsi string dan numerik
+---
+
 # MS Access Function
 
 ## General
@@ -206,7 +216,49 @@ SELECT Asc(CustomerName) AS NumCodeOfFirstChar
 FROM Customers;
 ```
 
+Pada kode tersebut, Asc() digunakan untuk mengetahui kode ASCII dari huruf pertama pada kolom CustomerName. Hasilnya ditampilkan dalam kolom NumCodeOfFirstChar.
 
+### Concat with &
+```
+SELECT Address & ", " & PostalCode & ", " & City AS Address
+FROM Customers;
+```
 
+pada kode tersebut, operator & berfungsi menyatukan data dari kolom alamat, kode pos, serta kota ke dalam satu rangkaian teks. Koma ditambahkan n di antara bagian-bagian tersebut supaya tampilannya lebih mudah dipahami.
+
+### InStr() Function
+```
+SELECT InStr("Customer", "t") AS MatchPosition;
+```
+
+kode ini dapat digunakan untuk mengetahui letak huruf t di dalam kata Customer. Pencarian menghasilkan angka 4 sebab huruf itu muncul pertama kali pada urutan keempat.
+
+### Abs() Function
+```
+SELECT Abs(-10) AS AbsoluteValue;
+```
+
+kode ini untuk memperoleh nilai tanpa tanda dari sebuah bilangan. Dalam kode tersebut, angka -10 menjadi 10 setelah tanda minusnya dihapus.
+
+### Avg() Function
+```
+SELECT Avg(Price) AS AveragePrice
+FROM Products;
+```
+
+kode ini untuk memperoleh nilai rata-rata harga seluruh entri pada kolom Price dalam tabel Products. Nilai hasil perhitungan tersebut ditampilkan menggunakan nama AveragePrice.
+
+## keamanan dan privasi 
+Fungsi String dan Numerik pada MS Access lebih berfokus pada pengolahan teks dan angka, bukan untuk melindungi data. Namun, jika data yang diolah berisi informasi pribadi, penggunaannya tetap harus diperhatikan. Data tersebut sebaiknya tidak ditampilkan atau diberikan kepada orang yang tidak memiliki izin.
+
+## Ringkasan teknis
+Fungsi MS Access menyediakan berbagai fungsi untuk memproses teks maupun angka. Fungsi String dipakai untuk mengubah atau mengatur teks, sementara fungsi Numerik berperan dalam menghitung dan mengolah nilai angka.
+
+## Kompatibilitas
+ditunjukan untuk Microsoft Access.
+
+## Refrensi
+- W3Schools. (n.d.). *MS Access functions*. https://www.w3schools.com/sql/sql_ref_msaccess.asp
+- TechOnTheNet. (n.d.). *Microsoft Access: AND operator*. https://www.techonthenet.com/access/functions/advanced/and.php
 
 
