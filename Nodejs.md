@@ -1,8 +1,10 @@
 # Socket (dgram, net, tls)
+
+# General
 ## Definisi
 socket merupakan penghubung yang membuat dua program bisa saling bertukar data lewat jaringan. sifat nya ini dua arah (_duplex stream_), jadi data bisa diterima dan dikirim melalui koneksi yang sama. di dalam modul node.js berasal dari `net` dan dapat digunakan di sisi client maupun server.
 
-socket juga berperan sebagai penghubung antara program atau server lainnya melalui koneksi TCP maupun ICP. di dalamnya terdapat beragam metode dan event yang bisa digunakan untuk mengatur jalannya koneksi, mulai dari membuat koneksi, bertukar data,  dan mengakhiri koneksi.
+socket juga berperan sebagai penghubung antara program atau server lainnya melalui koneksi TCP maupun IPC. di dalamnya terdapat beragam metode dan event yang bisa digunakan untuk mengatur jalannya koneksi, mulai dari membuat koneksi, bertukar data,  dan mengakhiri koneksi.
 
 ## Impor modul jaringan
 ```
@@ -15,6 +17,7 @@ const socket = new net.Socket();
 
 Kode ini menggunakan `require` untuk memuat modul `net`, modul bawaan Node. js yang menangani koneksi jaringan. Berikutnya, `new net.Socket()` membentuk objek Socket lalu menaruhnya ke dalam variabel `socket`. Socket itu belum terhubung ke tujuan mana pun sebelum perintah `socket. connect()` dijalankan.
 
+# Attribute
 ## Properti socket
 1. **socket.bufferSize** jumlah byte yang masih berada di buffer dan belum terkirim.
 2. **socket.bytesRead** jumlah byte yang diterima socket.
@@ -498,6 +501,8 @@ server.listen(PORT, () => {
 kode tersebut digunakan untuk menunjukkan Keadaan saat satu sisi koneksi socket tak lagi mengirimkan data, namun tetap dapat menerima kiriman dari sisi lainnya.
 
 # ReadStream (fs, stream)
+
+# General
 ## Definisi
 ReadStreams merupakan aliran data yang digunakan untuk membaca isi dari suatu sumber. Isinya dapat dibaca secara bertahap, tanpa perlu memuat semuanya sekaligus.node.js menyediakan beragam ReadStream untuk keperluan berbeda, seperti `fs.ReadStream` guna membaca berkas dan `process.stdin` untuk membaca input dari keyboard atau terminal. ReadStreams menggunakan interface `stream.Readable`, yang memungkinkan data dibaca sedikit demi sedikit tanpa perlu menunggu semuanya terkumpul. ReadStream juga bisa mengatur proses pembacaan data agar tidak terlalu cepat, dan menyediakan dua mode, yaitu _flowing_ (data dibaca secara langsung) dan _paused_ (pembacaan data dijeda).
 
@@ -523,4 +528,11 @@ ReadStreams merupakan aliran data yang digunakan untuk membaca isi dari suatu su
 3. **readStream.resume()** meneruskan kembali aliran data yang sempat dihentikan sementara, agar aliran masuk kembali ke mode mengalir.
 4. **readStream.pipe(destination[, options])** mengirimkan data langsung ke writable stream. kecepatan alirannya diatur otomatis agar tujuan tidak terbatas.
 5. **readStream.unpipe([destination])** Memutuskan hubungan stream Writable yang sebelumnya dihubungkan menggunakan pipe().
-6. **readStream.unshift(chunk[, encoding])** mengembalikan potongan data ke buffer 
+6. **readStream.unshift(chunk[, encoding])** mengembalikan potongan data yang sudah ke ambil kedepan bagian buffer internal, sehingga data tersebeut bisa dibaca lagi.
+7. **readStream.wrap(stream)** membungkus stream "gaya lama" agar bisa dgunakan seperti Readble stream yang sekarang.
+8. **readStream.destroy([error])** menghancurkan stream dan sekaligus dapat memunculkan event error. setelah itu stream tidak bisa dipakai lagi.
+9. **readStream.setEncoding(encoding)** mengatur format teks data yang dibaca, sehingga hasilnya berupa string, bukan buffer.
+
+## Acara ReadStream
+1. **'close'** muncul saat stream beserta sumber yang dipakai nya sudah tutup.
+2. **'data'** muncul saat ada data yang 
