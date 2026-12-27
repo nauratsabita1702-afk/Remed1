@@ -518,4 +518,9 @@ ReadStreams merupakan aliran data yang digunakan untuk membaca isi dari suatu su
 8. **readStream.destroyed** menunjukkan apakah stream telah dihancurkan.
 
 ## Metode ReadStream
-1. **readStream.read([size])** 
+1. **readStream.read([size])** mengambil data dari buffer internal. jika size sudah terisi, banyaknya byte yang diambil mengikuti angka tersebut. kalau datanya belum tersedia, hasil yang diberikan adalah null.
+2. **readStream.pause()** menghentikan aliran data untuk sementara, sehingga aliran tidak keluar dari mode mengalir.
+3. **readStream.resume()** meneruskan kembali aliran data yang sempat dihentikan sementara, agar aliran masuk kembali ke mode mengalir.
+4. **readStream.pipe(destination[, options])** mengirimkan data langsung ke writable stream. kecepatan alirannya diatur otomatis agar tujuan tidak terbatas.
+5. **readStream.unpipe([destination])** Memutuskan hubungan stream Writable yang sebelumnya dihubungkan menggunakan pipe().
+6. **readStream.unshift(chunk[, encoding])** mengembalikan potongan data ke buffer 
