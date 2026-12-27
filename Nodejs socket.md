@@ -55,7 +55,8 @@ Kode ini menggunakan `require` untuk memuat modul `net`, modul bawaan Node. js y
 8. **'ready'** disebabkan saat soket siap untuk digunakan.
 9. **'timeout'** Terjadi ketika tidak ada kegiatan hingga waktu yang ditentukan berakhir. hal ini hanya pemberitahuan, jadi socket tidak akan ditutup dengan sendirinya.
 
-## Membuat klien TCP
+## contoh
+### Membuat klien TCP
 ```
 const net = require('net');
 
@@ -91,7 +92,7 @@ client.on('error', (err) => {
 
 pada kode tersebut, menunjukkan cara membuat klien TCP yang terhubung ke server. sesudah modul `net` dipanggil, socket dibuat lalu disambungkan ke port `8080` pada komputer dengan `client.connect()`. ketika sudah tersambung, pesan akan dikirim menggunakan `client.write()`. jawaban server ditampilkan melalui event data, lalu diakhiri dengan memakai `client. end()`.
 
-## Batas waktu socket
+### Batas waktu socket
 
 ```
 const net = require('net');
@@ -159,7 +160,7 @@ server.listen(PORT, () => {
 
 kode tersebut menunjukkan cara mengatur dan menangani batas waktu soket. di mana, Server tidak akan terus menanti klien yang tidak aktif dalam waktu lama. Waktu tunggunya ditetapkan selama 10 detik menggunakan `socket. setTimeout(10000). Klien mengirimkan pesan pada detik ke 5, sehingga penghitung waktu kembali dimulai dari awal. Berikutnya klien tidak mengirim apa pun, maka kira-kira 10 detik kemudian event *timeout* muncul, server mengirim pemberitahuan, lalu menutup koneksi.
 
-## Opsi socket
+### Opsi socket
 
 ```
 const net = require('net');
@@ -222,7 +223,7 @@ socket.on('error', (err) => {
 
 pada kode tersebut digunakan untuk menunjukkan cara mengkonfigurasi berbagai opsi soket. `socket.setKeepAlive()` digunakan untuk menjaga koneksi tetap aktif, sedangkan `socket.setNoDelay()`mengatur agar pengiriman data tidak menunggu proses penggabungan data terlebih dahulu. Berikutnya, `socket.connect()` menyambungkan socket ke server berdasarkan pengaturan port, host, dan alamat IP .Sesudah koneksi terbentuk, program menampilkan detail koneksi lalu mengirim permintaan HTTP lewat `socket.write()` .Balasan yang masuk kemudian diterima, disimpan, dan ditampilkan.
 
-## Bekerja dengan Socket buffer
+### Bekerja dengan Socket buffer
 
 ```
 const net = require('net');
@@ -319,7 +320,7 @@ server.listen(PORT, () => {
 
 kode ini digunakan untuk menunjukkan proses socket buffer saat server mengirim data berukuran besar ke klien.
 
-## Komunikasi Soket IPC
+### Komunikasi Soket IPC
 
 ```
 const net = require('net');
@@ -499,49 +500,3 @@ server.listen(PORT, () => {
 ```
 
 kode tersebut digunakan untuk menunjukkan Keadaan saat satu sisi koneksi socket tak lagi mengirimkan data, namun tetap dapat menerima kiriman dari sisi lainnya.
-
-# ReadStream (fs, stream)
-
-# General
-## Definisi
-ReadStreams merupakan aliran data yang digunakan untuk membaca isi dari suatu sumber. Isinya dapat dibaca secara bertahap, tanpa perlu memuat semuanya sekaligus.node.js menyediakan beragam ReadStream untuk keperluan berbeda, seperti `fs.ReadStream` guna membaca berkas dan `process.stdin` untuk membaca input dari keyboard atau terminal. ReadStreams menggunakan interface `stream.Readable`, yang memungkinkan data dibaca sedikit demi sedikit tanpa perlu menunggu semuanya terkumpul. ReadStream juga bisa mengatur proses pembacaan data agar tidak terlalu cepat, dan menyediakan dua mode, yaitu _flowing_ (data dibaca secara langsung) dan _paused_ (pembacaan data dijeda).
-
-## Tipe ReadStream umum
-- **fs.ReadStream** Untuk membaca dari file
-- **process.stdin** Untuk membaca dari input standar
-- **net.Socket** Untuk membaca dari koneksi jaringan
-- **http.IncomingMessage** Untuk membaca isi permintaan HTTP
-
-## Properti ReadStream
-1. **readStream.bytesRead** merupakan jumlah byte yang telah dibaca sejauh ini.
-2. **readStream.path** merupakan lokasi file yang sedang dibaca. hanya terdapat di `fs.ReadStream`.
-3. **readStream.pending** Jika bernilai `true`, berarti file yang mendasarinya belum dibuka.
-4. **readStream.readableHighWaterMark** menunjukkan nilai `HighWaterMark`, yaitu merupakan batas ukuran buffer baca.
-5. **readStream.readableLength** merupakan jumlah byte (atau objek) dalam antrean baca yang siap untuk dibaca.
-6. **readStream.readableEnded** akan berubah menjadi nilai `true` setelah event `end` muncul, tandanya data sudah habis dibaca.
-7. **readStream.readableFlowing** menunjukkan status ReadStream (null, false, atau true).
-8. **readStream.destroyed** menunjukkan apakah stream telah dihancurkan.
-
-## Metode ReadStream
-1. **readStream.read([size])** mengambil data dari buffer internal. jika size sudah terisi, banyaknya byte yang diambil mengikuti angka tersebut. kalau datanya belum tersedia, hasil yang diberikan adalah null.
-2. **readStream.pause()** menghentikan aliran data untuk sementara, sehingga aliran tidak keluar dari mode mengalir.
-3. **readStream.resume()** meneruskan kembali aliran data yang sempat dihentikan sementara, agar aliran masuk kembali ke mode mengalir.
-4. **readStream.pipe(destination[, options])** mengirimkan data langsung ke writable stream. kecepatan alirannya diatur otomatis agar tujuan tidak terbatas.
-5. **readStream.unpipe([destination])** Memutuskan hubungan stream Writable yang sebelumnya dihubungkan menggunakan pipe().
-6. **readStream.unshift(chunk[, encoding])** mengembalikan potongan data yang sudah ke ambil kedepan bagian buffer internal, sehingga data tersebeut bisa dibaca lagi.
-7. **readStream.wrap(stream)** membungkus stream "gaya lama" agar bisa dgunakan seperti Readble stream yang sekarang.
-8. **readStream.destroy([error])** menghancurkan stream dan sekaligus dapat memunculkan event error. setelah itu stream tidak bisa dipakai lagi.
-9. **readStream.setEncoding(encoding)** mengatur format teks data yang dibaca, sehingga hasilnya berupa string, bukan buffer.
-
-## Acara ReadStream
-1. **'close'** muncul saat stream beserta sumber yang dipakai nya sudah tutup.
-2. **'data'** muncul saat ada data yang bisa dibaca. bentuknya berupa `buffer`, atau string jika sudah diatur dengan `setEnconding()`.
-3. **'end'** disebabkan karena tidak ada lagi data yang bisa dibaca.
-4. **'error'** disebabkan karena terjadi kesalahan selama proses pembacaan. setelah itu, Stream akan ditutup.
-5. **'open'** dimunculkan pada saat sumber nya berhasil dibuka, misal file (file _descriptor_). event ini khusus `fs.ReadStream`.
-6. **'readable'** disebabkan pada saat ada data yang siap dibaca, atau sudah sampai di akhir stream.
-7. **'ready'** muncul saat stream siap untuk digunakan
-8. **'pause'** muncul saat stream diberhentikan sementara.
-9. **'resume'** muncul saat stream dilanjutkan kembali.
-
-
