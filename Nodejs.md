@@ -535,4 +535,13 @@ ReadStreams merupakan aliran data yang digunakan untuk membaca isi dari suatu su
 
 ## Acara ReadStream
 1. **'close'** muncul saat stream beserta sumber yang dipakai nya sudah tutup.
-2. **'data'** muncul saat ada data yang 
+2. **'data'** muncul saat ada data yang bisa dibaca. bentuknya berupa `buffer`, atau string jika sudah diatur dengan `setEnconding()`.
+3. **'end'** disebabkan karena tidak ada lagi data yang bisa dibaca.
+4. **'error'** disebabkan karena terjadi kesalahan selama proses pembacaan. setelah itu, Stream akan ditutup.
+5. **'open'** dimunculkan pada saat sumber nya berhasil dibuka, misal file (file _descriptor_). event ini khusus `fs.ReadStream`.
+6. **'readable'** disebabkan pada saat ada data yang siap dibaca, atau sudah sampai di akhir stream.
+7. **'ready'** muncul saat stream siap untuk digunakan
+8. **'pause'** muncul saat stream diberhentikan sementara.
+9. **'resume'** muncul saat stream dilanjutkan kembali.
+
+
