@@ -6,7 +6,7 @@ socket merupakan penghubung yang membuat dua program bisa saling bertukar data l
 
 socket juga berperan sebagai penghubung antara program atau server lainnya melalui koneksi TCP maupun IPC. di dalamnya terdapat beragam metode dan event yang bisa digunakan untuk mengatur jalannya koneksi, mulai dari membuat koneksi, bertukar data,  dan mengakhiri koneksi.
 
-## Impor modul jaringan
+### Impor modul jaringan
 ```
 // Import the net module
 const net = require('net');
@@ -18,7 +18,7 @@ const socket = new net.Socket();
 Kode ini menggunakan `require` untuk memuat modul `net`, modul bawaan Node. js yang menangani koneksi jaringan. Berikutnya, `new net.Socket()` membentuk objek Socket lalu menaruhnya ke dalam variabel `socket`. Socket itu belum terhubung ke tujuan mana pun sebelum perintah `socket. connect()` dijalankan.
 
 # Attribute
-## Properti socket
+### Properti socket
 1. **socket.bufferSize** jumlah byte yang masih berada di buffer dan belum terkirim.
 2. **socket.bytesRead** jumlah byte yang diterima socket.
 3. **socket.bytesWritten** jumlah byte yang sudah dikirim socket.
@@ -413,90 +413,10 @@ process.on('SIGINT', () => {
 
 kode tersebut digunakan untuk melakukan komunikasi antarproses atau IPC menggunakan socket.
 
-## Soket Setengah Tertutup
+# Keamanan dan privasi
 
-```
-const net = require('net');
+# Ringkasan teknis
 
-// Create server
-const server = net.createServer((socket) => {
-  console.log('Client connected');
-  
-  // Send initial message
-  socket.write('Welcome to the half-close demonstration server\n');
-  
-  // Handle data from client
-  socket.on('data', (data) => {
-    console.log(`Server received: ${data.toString().trim()}`);
-  });
-  
-  // Handle socket end (client ended their write stream)
-  socket.on('end', () => {
-    console.log('Client ended their write stream (half-closed)');
-    
-    // We can still write to the client after they've ended their write stream
-    socket.write('You have ended your side of the connection, but I can still talk to you.');
-    
-    // Close our side after a delay
-    setTimeout(() => {
-      console.log('Server now closing its write stream');
-      socket.end('Goodbye! Closing my side of the connection now.');
-    }, 8080);
-  });
-  
-  // Handle complete socket closure
-  socket.on('close', (hadError) => {
-    console.log(`Socket fully closed. Had error: ${hadError}`);
-  });
-  
-  socket.on('error', (err) => {
-    console.error(`Socket error: ${err.message}`);
-  });
-});
+# Kompatibilitas
 
-// Start server
-const PORT = 8083;
-server.listen(PORT, () => {
-  console.log(`Half-close demonstration server running on port ${PORT}`);
-  
-  // Create a client for demonstration
-  const client = new net.Socket();
-  
-  client.connect(PORT, '127.0.0.1', () => {
-    console.log('Client connected');
-    
-    // Send some data
-    client.write('Hello from client');
-    
-    // After a delay, end the client write stream (half-close)
-    setTimeout(() => {
-      console.log('Client ending its write stream (half-closing)');
-      client.end();
-      
-      // We can't write anymore, but we can still receive data
-      console.log('Client waiting to receive more data...');
-    }, 2000);
-  });
-  
-  // Handle data from server
-  client.on('data', (data) => {
-    console.log(`Client received: ${data.toString().trim()}`);
-  });
-  
-  // Handle server closing its write stream
-  client.on('end', () => {
-    console.log('Server ended its write stream, connection fully closed');
-  });
-  
-  // Handle complete connection closure
-  client.on('close', (hadError) => {
-    console.log(`Client connection fully closed. Had error: ${hadError}`);
-  });
-  
-  client.on('error', (err) => {
-    console.error(`Client error: ${err.message}`);
-  });
-});
-```
-
-kode tersebut digunakan untuk menunjukkan Keadaan saat satu sisi koneksi socket tak lagi mengirimkan data, namun tetap dapat menerima kiriman dari sisi lainnya.
+# Refrensi
