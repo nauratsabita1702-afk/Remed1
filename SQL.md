@@ -4,7 +4,7 @@ title: "MS Access string and numerik functions"
 group: 3C
 sorts: 1
 terms: "programing"
-owner: Aulia Destyanazta Khairunnisa
+owner: Naura Tsabita
 description: dokumetasi Penjelasan fungsi string dan numerik
 ---
 
