@@ -1,3 +1,12 @@
+---
+date: 2026-12-28
+title: CSS Grid
+group: CSS
+sorts: 2
+terms: programming
+owner: Naura Tsabita
+description: menjelaskan bahasa pemrograman mengenai CSS bagian CSS Grid tentang Grid Intro
+---
 # CSS
 # CSS Grid
 
