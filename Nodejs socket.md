@@ -1,3 +1,12 @@
+---
+date: 2026-12-27 20:32:00 +0700
+title: Socket (dgram, net, tls)
+group: Node.js
+sorts: 8
+terms: programming
+owner: Naura Tsabita
+description: penjelasan mengenai node.js bagian socket 
+---
 # Socket (dgram, net, tls)
 
 # General
