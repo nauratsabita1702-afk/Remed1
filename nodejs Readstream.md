@@ -114,6 +114,73 @@ pembacaFile.on('error', (kesalahan) => {
 pada kode tersebut berfungsi untuk membaca isi file `materi-bacaan.txt` dengan memanfaatkan `fs.createReadStream()`. data akan dibaca secara bertahap sesuai ukuran buffer yang ditentukan.
 
 ## Mengatur aliran pembacaan data
+```
+const fs = require('fs');
+const path = require('path');
+
+// Membuat file dengan banyak baris
+const lokasiData = path.join(__dirname, 'kumpulan-data.txt');
+let isiDokumen = '';
+
+for (let nomor = 1; nomor <= 1000; nomor++) {
+  isiDokumen += `Ini merupakan isi data pada baris ke-${nomor}.\n`;
+}
+
+fs.writeFileSync(lokasiData, isiDokumen);
+
+// Membuat ReadStream
+const aliranDokumen = fs.createReadStream(lokasiData, {
+  encoding: 'utf8',
+  highWaterMark: 1024
+});
+
+// Menyiapkan penghitung data
+let jumlahPotongan = 0;
+let totalKarakter = 0;
+let statusJeda = false;
+
+// Menangani data yang dibaca
+aliranDokumen.on('data', (potonganData) => {
+  jumlahPotongan++;
+  totalKarakter += potonganData.length;
+
+  console.log(
+    `Potongan ke-${jumlahPotongan} diterima, ukuran: ${potonganData.length} karakter`
+  );
+
+  // Menjeda pembacaan setiap 5 potongan
+  if (jumlahPotongan % 5 === 0 && !statusJeda) {
+    console.log('\nPembacaan dihentikan sementara selama 1 detik.');
+    statusJeda = true;
+
+    // Menghentikan aliran data sementara
+    aliranDokumen.pause();
+
+    // Melanjutkan pembacaan setelah 1 detik
+    setTimeout(() => {
+      console.log('Pembacaan data dilanjutkan.\n');
+      statusJeda = false;
+      aliranDokumen.resume();
+    }, 1000);
+  }
+});
+
+// Menangani saat pembacaan selesai
+aliranDokumen.on('end', () => {
+  console.log('\nProses membaca file sudah selesai.');
+  console.log('Jumlah potongan data:', jumlahPotongan);
+  console.log('Total karakter yang dibaca:', totalKarakter);
+
+  // Menghapus file setelah selesai
+  fs.unlinkSync(lokasiData);
+  console.log('File berhasil dihapus.');
+});
+
+// Menangani kesalahan
+aliranDokumen.on('error', (kesalahan) => {
+  console.error('Kesalahan saat membaca:', kesalahan.message);
+});
+```
 
 
 
