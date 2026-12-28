@@ -10,6 +10,7 @@ ReadStreams merupakan aliran data yang digunakan untuk membaca isi dari suatu su
 - **net.Socket** Untuk membaca dari koneksi jaringan
 - **http.IncomingMessage** Untuk membaca isi permintaan HTTP
 
+# Atribute
 ## Properti ReadStream
 1. **readStream.bytesRead** merupakan jumlah byte yang telah dibaca sejauh ini.
 2. **readStream.path** merupakan lokasi file yang sedang dibaca. hanya terdapat di `fs.ReadStream`.
@@ -41,5 +42,78 @@ ReadStreams merupakan aliran data yang digunakan untuk membaca isi dari suatu su
 7. **'ready'** muncul saat stream siap untuk digunakan
 8. **'pause'** muncul saat stream diberhentikan sementara.
 9. **'resume'** muncul saat stream dilanjutkan kembali.
+
+# Contoh
+## Membaca data dari file
+
+```
+const fs = require('fs');
+const path = require('path');
+
+// Membuat file percobaan
+const lokasiFile = path.join(__dirname, 'materi-bacaan.txt');
+
+fs.writeFileSync(
+  lokasiFile,
+  'Belajar Node.js ReadStream.\nMembaca file secara bertahap.\nData diproses melalui stream.'
+);
+
+// Membuat ReadStream untuk membaca file
+const pembacaFile = fs.createReadStream(lokasiFile, {
+  encoding: 'utf8',
+  highWaterMark: 64,
+  autoClose: true
+});
+
+// Menampilkan informasi ReadStream
+console.log('Informasi file:');
+console.log('Lokasi:', pembacaFile.path);
+console.log('Status pending:', pembacaFile.pending);
+console.log('Ukuran buffer:', pembacaFile.readableHighWaterMark);
+
+// Menangani event saat file dibuka
+pembacaFile.on('open', (nomorFile) => {
+  console.log('File berhasil dibuka:', nomorFile);
+});
+
+// Menangani event saat stream siap digunakan
+pembacaFile.on('ready', () => {
+  console.log('Stream siap membaca data.');
+});
+
+// Membaca data yang masuk
+pembacaFile.on('data', (isiData) => {
+  console.log('\nData yang diterima:');
+  console.log('-'.repeat(25));
+  console.log(isiData);
+  console.log('-'.repeat(25));
+  console.log('Jumlah byte yang sudah dibaca:', pembacaFile.bytesRead);
+});
+
+// Menangani saat seluruh data selesai dibaca
+pembacaFile.on('end', () => {
+  console.log('\nSemua isi file sudah dibaca.');
+  console.log('Total byte:', pembacaFile.bytesRead);
+
+  // Menghapus file percobaan
+  fs.unlinkSync(lokasiFile);
+  console.log('File percobaan berhasil dihapus.');
+});
+
+// Menangani saat stream ditutup
+pembacaFile.on('close', () => {
+  console.log('ReadStream sudah ditutup.');
+});
+
+// Menangani kesalahan saat membaca file
+pembacaFile.on('error', (kesalahan) => {
+  console.error('Terjadi kesalahan:', kesalahan.message);
+});
+```
+
+pada kode tersebut berfungsi untuk membaca isi file `materi-bacaan.txt` dengan memanfaatkan `fs.createReadStream()`. data akan dibaca secara bertahap sesuai ukuran buffer yang ditentukan.
+
+## Mengatur aliran pembacaan data
+
 
 
