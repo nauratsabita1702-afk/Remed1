@@ -414,9 +414,15 @@ process.on('SIGINT', () => {
 kode tersebut digunakan untuk melakukan komunikasi antarproses atau IPC menggunakan socket.
 
 # Keamanan dan privasi
+data yang dikirim melalui TCP tidak dienkripsi. jika mengirim kata sandi atau data pribadi, gunakan `tls`. socket hanya berfungsi menyambungkan perangkat dan tidak mengecek identitas orang yang terhubung, sehingga login harus dibuat di program. data yang diterima dari client juga harus diperiksa dan diberi batas ukuran. putuskan koneksi yang terlalu lama tidak aktif. jangan menyimmpan alamat IP maupun isi pesan jika memang tidak diperlukan.
 
 # Ringkasan teknis
+socket merupakan bagian dari modul `net` di node js yang berfungsi untuk mengirim dan menerima informasi lewat TPC maupun IPC. ketika data belum tiba, program tetap bisa menjalankan hal lain.
 
 # Kompatibilitas
+TCP dapat dipakai pada sistem Windows, Linux, maupun macOS. Dalam IPC, Windows memanfaatkan pipe bernama, sementara Linux dan macOS memakai soket domain Unix.
 
 # Refrensi
+- W3Schools. (n.d.). *Node.js Socket Reference*. https://www.w3schools.com/nodejs/ref_socket.asp
+
+  
