@@ -1,3 +1,12 @@
+---
+date: 2026-12-28
+title: WriteStream (fs,stream)
+group: Node.js
+sorts: 24
+terms: programming
+owner: Naura Tsabita
+description: Dokumentasi penjelasan mengenai Node.js bagian WriteStream (fs,stream)
+---
 # WriteStream (fs,stream)
 ## General
 
