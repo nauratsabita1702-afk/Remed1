@@ -1,6 +1,6 @@
 ---
 date: 2026-12-27 20:32:00 +0700
-title: Tema pada Taidwind
+title: Tema pada kustomisasi
 group: TailwindCSS
 sorts: 1
 terms: programming
