@@ -1,5 +1,5 @@
 ---
-date: 2026-12-29 04:56:00 +0700
+date: 2026-12-29 
 title: High Avability dan perfomance MariaDB
 group: MariaDB
 sorts: 1
